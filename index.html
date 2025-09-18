@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>衣服尺寸查詢系統</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .result {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    .not-found {
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>衣服尺寸查詢</h1>
+  <input type="text" id="nameInput" placeholder="輸入名字查詢">
+  <div class="result" id="resultBox">
+    🔍 請輸入名字查詢衣服尺寸
+  </div>
+
+  <script>
+    // ===== 這裡是資料，每個人一筆 =====
+    const DATA = [
+      { name: '黃鈺真', size: 'M' },
+      { name: '才宛妤', size: 'M' },
+      { name: '林瑾柔', size: 'M' },
+      { name: '蕭芷涵', size: 'M' },
+      { name: '梁愷芸', size: 'M' },
+      { name: '陳怡嘉', size: 'M' },
+      { name: '尤子沂', size: 'M*2' },
+      { name: '黃鈺淳', size: 'M' },
+      { name: '曾子宜', size: 'M*1  L*1' },
+      { name: '鄭伊婷', size: 'L' },
+      { name: '陳亭聿', size: 'L' },
+      { name: '吳沛芸', size: 'L' },
+      { name: '黃婕瑜', size: 'L' },
+      { name: '石婕妤', size: 'L' },
+      { name: '高宇妍', size: 'L' },
+      { name: '周姍瑩', size: 'L' },
+      { name: '蔡宜霓', size: 'L' },
+      { name: '林真如', size: 'L' },
+      { name: '劉宇晏', size: 'L' },
+      { name: '陳芃羽', size: 'L' },
+      { name: '劉盈希', size: 'XL' },
+      { name: '吳孟耘', size: 'XL' },
+      { name: '郭品萱', size: 'XL' },
+      { name: '鄭琦潔', size: 'XL' },
+    ];
+
+    const input = document.getElementById('nameInput');
+    const resultBox = document.getElementById('resultBox');
+
+    input.addEventListener('input', () => {
+      const keyword = input.value.trim();
+      if (keyword === '') {
+        resultBox.innerHTML = '🔍 請輸入名字查詢衣服尺寸';
+        return;
+      }
+
+      // 在資料中尋找完全相符的名字
+      const person = DATA.find(p => p.name === keyword);
+
+      if (person) {
+        resultBox.innerHTML = `
+          <h2>${person.name}</h2>
+          <p>衣服尺寸：<strong>${person.size}</strong></p>
+        `;
+      } else {
+        resultBox.innerHTML = `<p class="not-found">❌ 查無此人</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
